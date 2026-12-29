@@ -59,8 +59,9 @@ try {
         if (chargeResult?.eventChargeLimitReached) {
           budgetExhausted = true;
           log.warning('Pay-per-event charge limit reached; stopping batch cleanly.');
+          return chargedCount >= 1;
         }
-        return chargedCount >= 1;
+        return true;
       });
       chargeQueue = ticket.catch(() => {});
       return ticket;
