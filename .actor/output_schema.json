@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Email Deliverability & Auth Audit Output",
+  "description": "Deterministic SPF, DMARC, DKIM, MX, MTA-STS, TLS-RPT, and BIMI domain audit records in the default dataset.",
+  "properties": {
+    "domainAudits": {
+      "type": "string",
+      "title": "Domain Deliverability Audits",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}
