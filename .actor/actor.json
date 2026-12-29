@@ -1,0 +1,66 @@
+{
+  "actorSpecification": 1,
+  "name": "email-deliverability-audit",
+  "title": "Email Deliverability & Auth Audit API",
+  "description": "Deterministic SPF (10-lookup counter & flattener), DMARC, DKIM, MX, MTA-STS, TLS-RPT, and BIMI domain audit with 0-100 score and exact DNS fixes.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Domain Deliverability Audits",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "flatten": [
+              "spf",
+              "dmarc",
+              "dkim",
+              "mx",
+              "mtaSts",
+              "bimi"
+            ],
+            "fields": [
+              "domain",
+              "score",
+              "grade",
+              "scoreConfidence",
+              "spf.valid",
+              "spf.dnsLookups",
+              "dmarc.policy",
+              "dkim.status",
+              "dkim.validCount",
+              "mx.hasMx",
+              "mtaSts.mode",
+              "bimi.present"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "domain": { "label": "Domain", "format": "text" },
+              "score": { "label": "Score", "format": "number" },
+              "grade": { "label": "Grade", "format": "text" },
+              "scoreConfidence": { "label": "Confidence", "format": "text" },
+              "spf.valid": { "label": "SPF Valid", "format": "boolean" },
+              "spf.dnsLookups": { "label": "SPF Lookups", "format": "number" },
+              "dmarc.policy": { "label": "DMARC Policy", "format": "text" },
+              "dkim.status": { "label": "DKIM Status", "format": "text" },
+              "dkim.validCount": { "label": "DKIM Keys", "format": "number" },
+              "mx.hasMx": { "label": "MX Present", "format": "boolean" },
+              "mtaSts.mode": { "label": "MTA-STS Mode", "format": "text" },
+              "bimi.present": { "label": "BIMI", "format": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

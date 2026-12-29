@@ -1,0 +1,53 @@
+{
+  "name": "@vcorp-dev/email-deliverability-api",
+  "version": "1.0.0",
+  "description": "Deterministic email deliverability & auth audit API, MCP server, and Apify PPE Actor (SPF, DMARC, DKIM, MX, MTA-STS, TLS-RPT, BIMI, RUA parser).",
+  "mcpName": "io.github.vcorp-dev/email-deliverability-mcp",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "files": [
+    "src/",
+    "server.json",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vcorp-dev/email-deliverability-api.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "email-deliverability-api": "./src/mcp/stdio.js",
+    "email-deliverability-mcp": "./src/mcp/stdio.js"
+  },
+  "scripts": {
+    "start": "node src/http/server.js",
+    "mcp": "node src/mcp/stdio.js",
+    "actor": "node src/actor/main.js",
+    "test": "node --test test/unit.test.js test/smoke.test.js",
+    "test:unit": "node --test test/unit.test.js",
+    "test:smoke": "node --test test/smoke.test.js"
+  },
+  "keywords": [
+    "email-deliverability",
+    "spf",
+    "dmarc",
+    "dkim",
+    "mta-sts",
+    "bimi",
+    "rua",
+    "mcp",
+    "apify"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "apify": "^3.4.2",
+    "fast-xml-parser": "^5.0.9",
+    "fflate": "^0.8.2",
+    "zod": "^3.24.2"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "title": "Email Deliverability & Auth Audit Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "sectionCaption": "Target Domains",
+      "sectionDescription": "List of domains to audit for SPF, DMARC, DKIM, MX, MTA-STS, TLS-RPT, and BIMI.",
+      "title": "Domains",
+      "type": "array",
+      "description": "One or more root or sending domains (e.g. stripe.com, google.com).",
+      "editor": "stringList",
+      "prefill": [
+        "stripe.com"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "dkimSelectors": {
+      "sectionCaption": "DKIM & Protocol Options",
+      "sectionDescription": "Configure DKIM selector probing and optional protocol checks.",
+      "title": "Custom DKIM Selectors",
+      "type": "array",
+      "description": "Optional explicit DKIM selectors to probe (e.g. s1, google, selector1).",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "sweepCommonSelectors": {
+      "title": "Sweep Common DKIM Selectors",
+      "type": "boolean",
+      "description": "Probe common ESP DKIM selectors (google, selector1, selector2, k1, s1, s2, default, dkim, mail, mandrill, resend, postmark, sendgrid).",
+      "default": true
+    },
+    "includeFlattenedSpf": {
+      "title": "Include Flattened SPF",
+      "type": "boolean",
+      "description": "Resolve and output deduplicated IPv4/IPv6 CIDR lists and a flattened SPF record.",
+      "default": true
+    },
+    "checkMtaSts": {
+      "title": "Check MTA-STS Policy",
+      "type": "boolean",
+      "description": "Fetch https://mta-sts.<domain>/.well-known/mta-sts.txt with SSRF protection.",
+      "default": true
+    },
+    "checkBimi": {
+      "title": "Check BIMI Record",
+      "type": "boolean",
+      "description": "Check default._bimi.<domain> for BIMI SVG logo and VMC certificate.",
+      "default": true
+    },
+    "concurrency": {
+      "sectionCaption": "Execution",
+      "sectionDescription": "Control concurrency and DNS timeout settings for batch runs.",
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Maximum number of domains audited concurrently (1-10).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "timeoutMs": {
+      "title": "DNS Timeout (ms)",
+      "type": "integer",
+      "description": "Per-query DNS/HTTP timeout in milliseconds.",
+      "default": 4000,
+      "minimum": 1000,
+      "maximum": 15000
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}

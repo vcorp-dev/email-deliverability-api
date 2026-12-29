@@ -1,0 +1,12 @@
+{
+  "domain_audit": {
+    "eventTitle": "Domain Deliverability Audit",
+    "eventDescription": "Full SPF (recursive 10-lookup & flattener), DMARC, DKIM, MX, MTA-STS, TLS-RPT, and BIMI audit for one domain.",
+    "eventPriceUsd": 0.002
+  },
+  "rua_parse": {
+    "eventTitle": "DMARC RUA Report Parse",
+    "eventDescription": "Parse one raw XML, gzip, or zip DMARC aggregate (RUA) report into normalized JSON.",
+    "eventPriceUsd": 0.002
+  }
+}
